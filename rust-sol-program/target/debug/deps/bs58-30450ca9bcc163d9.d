@@ -1,0 +1,10 @@
+/Users/arunabhamukhopadhyay/Desktop/Solana_Rust/rust-sol-program/target/debug/deps/bs58-30450ca9bcc163d9.d: /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/lib.rs /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/alphabet.rs /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/decode.rs /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/encode.rs
+
+/Users/arunabhamukhopadhyay/Desktop/Solana_Rust/rust-sol-program/target/debug/deps/libbs58-30450ca9bcc163d9.rlib: /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/lib.rs /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/alphabet.rs /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/decode.rs /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/encode.rs
+
+/Users/arunabhamukhopadhyay/Desktop/Solana_Rust/rust-sol-program/target/debug/deps/libbs58-30450ca9bcc163d9.rmeta: /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/lib.rs /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/alphabet.rs /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/decode.rs /Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/encode.rs
+
+/Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/lib.rs:
+/Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/alphabet.rs:
+/Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/decode.rs:
+/Users/arunabhamukhopadhyay/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bs58-0.5.1/src/encode.rs:

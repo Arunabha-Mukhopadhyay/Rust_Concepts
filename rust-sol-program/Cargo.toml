@@ -1,0 +1,15 @@
+[package]
+name = "rust-sol-program"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "lib"] 
+
+## the cdylib crate type is used to create a dynamic library that can be loaded at runtime. For solana programs this creates the compiled program that can be deployed to the solana blockchain. 
+##The lib crate type is used to create a static library that can be linked to other rust programs. this is useful for testing and development, as it allows you to write unit tests and integration tests for your solana program without having to deploy it to the blockchain.
+
+[dependencies]
+borsh = "1.6.1"
+borsh-derive = "1.6.1"
+solana-program = "4.0.0"
