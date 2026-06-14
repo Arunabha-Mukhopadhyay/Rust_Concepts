@@ -1,6 +1,6 @@
 import * as borsh from 'borsh';
 
-class Counter{
+export class Counter {
   count:number;
   constructor({count}:{count:number}){
     this.count = count;
