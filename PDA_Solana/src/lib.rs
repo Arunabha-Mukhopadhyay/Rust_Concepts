@@ -59,14 +59,33 @@ pub fn process_instruction(
 
 
 fn signup(program_id: &Pubkey, accounts: &[AccountInfo], name: String, age: u32) -> ProgramResult{
+  let account_info_iter = &mut accounts.iter();     // get the account info iterator from the accounts slice. this is used to iterate through the accounts and find the account we need to modify.
+  let account_info = next_account_info(account_info_iter)?;     // get the first account info from the iterator. this is the account we will modify.
+  let mut account_data = AccountData::try_from_slice(&account_info.data.borrow())?;
+  // modify the account data and serialize it into the account info
+  account_data.name = name;
+  account_data.age = age;
+  account_data.serialize(&mut *account_info.data.borrow_mut())?;     // serialize the account data into the account info
   Ok(())
 }
 
 
 fn on_wrap(program_id: &Pubkey, accounts: &[AccountInfo], symbol: String, amount: u32) -> ProgramResult{
+  let account_info_iter = &mut accounts.iter();     
+  let account_info = next_account_info(account_info_iter)?;     
+  let mut account_data = AccountData::try_from_slice(&account_info.data.borrow())?;
+  account_data.on_wrap = symbol;
+  account_data.on_wrap_amount = amount;
+  account_data.serialize(&mut *account_info.data.borrow_mut())?;     
   Ok(())
 }
 
 fn transfer(program_id: &Pubkey, accounts: &[AccountInfo], symbol: String, amount: u32) -> ProgramResult{
+  let account_info_iter = &mut accounts.iter();
+  let account_info = next_account_info(account_info_iter)?;
+  let mut account_data = AccountData::try_from_slice(&account_info.data.borrow())?;
+  account_data.transfer = symbol;
+  account_data.transfer_amount = amount;
+  account_data.serialize(&mut *account_info.data.borrow_mut())?;
   Ok(())
 }
