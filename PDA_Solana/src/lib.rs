@@ -1,15 +1,16 @@
 use borsh::{BorshSerialize, BorshDeserialize, from_slice, to_vec};
 
 use solana_program::{
-  accountIndo::{AccountInfo, next_account_info},
+  account_info::{next_account_info, AccountInfo},
   entrypoint,
   entrypoint::ProgramResult,
-  msg,
+  program_error::ProgramError,
   pubkey::Pubkey,
-}
+  msg,
+};
 
 #[derive(BorshSerialize, BorshDeserialize)]
-pub enum Intruction{
+pub enum Instruction{
   Signup {
     name: String,
     age: u32,
@@ -36,21 +37,21 @@ pub fn process_instruction(
   accounts: &[AccountInfo],
   instruction_data: &[u8],
 ) -> ProgramResult{
-  let tx = Intruction::try_from_slice(instruction_data)?;
+  let tx = Instruction::try_from_slice(instruction_data)
     .map_err(|_| ProgramError::InvalidInstructionData)?;
 
   match tx{
-    Intruction::Signup{name, age} =>{
+    Instruction::Signup{name, age} =>{
       msg!("Name: {}, Age: {}", name, age);
       signup(program_id, accounts, name, age)
     }
 
-    Intruction::OnWrap{symbol, amount} =>{
+    Instruction::OnWrap{symbol, amount} =>{
       msg!("Symbol: {}, Amount: {}", symbol, amount);
       on_wrap(program_id, accounts, symbol, amount)
     }
 
-    Intruction::Transfer{symbol, amount} =>{
+    Instruction::Transfer{symbol, amount} =>{
       msg!("Symbol: {}, Amount: {}", symbol, amount);
       transfer(program_id, accounts, symbol, amount)
     }
@@ -88,4 +89,19 @@ fn transfer(program_id: &Pubkey, accounts: &[AccountInfo], symbol: String, amoun
   account_data.transfer_amount = amount;
   account_data.serialize(&mut *account_info.data.borrow_mut())?;
   Ok(())
+}
+
+
+#[derive(BorshSerialize, BorshDeserialize)]
+pub struct UserAccount{
+  pub authority: Pubkey,
+  pub name: String,
+  pub age: u32,
+}
+
+#[derive(BorshSerialize, BorshDeserialize)]
+pub struct BalanceAccount{
+  pub owner: Pubkey,
+  pub symbol: String,
+  pub amount: u32,
 }
