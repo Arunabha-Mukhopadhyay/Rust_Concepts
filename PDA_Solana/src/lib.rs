@@ -34,7 +34,7 @@ pub enum Instruction{
 entrypoint!(process_instruction);
 pub fn process_instruction(
   program_id: &Pubkey,
-  accounts: &[AccountInfo],
+  accounts: &[AccountInfo],     // all the accounts are passed that are going to be. interacted in the program. this is a slice of AccountInfo structs. each AccountInfo struct contains the account's public key, lamports, data, owner, and executable flag.
   instruction_data: &[u8],
 ) -> ProgramResult{
   let tx = Instruction::try_from_slice(instruction_data)
