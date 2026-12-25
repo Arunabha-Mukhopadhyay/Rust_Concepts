@@ -6,3 +6,6 @@
 
 # Editor files
 .vscode/
+
+target/
+*-keypair.json
