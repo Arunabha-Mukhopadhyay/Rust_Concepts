@@ -77,7 +77,7 @@ pub mod your_program {
         msg!("Claimed {} points", pda_account.total_points / MICRO_POINTS);
 
         // Keep the fraction for next time
-        pda_account.total_points %= MICRO_POINTS;
+        pda_account.total_points = 0;
         Ok(())
     }
 
