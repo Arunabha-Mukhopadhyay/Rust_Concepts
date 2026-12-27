@@ -4,7 +4,7 @@ use solana_program::{
   entrypoint::ProgramResult,
   program_error::ProgramError,
   pubkey::Pubkey,
-  program:invoke_signed,
+  program::invoke_signed,
   system_instruction::create_account,
   system_program::ID as SYSTEM_PROGRAM_ID,
 };
@@ -40,12 +40,16 @@ pub fn process_instruction(
   );
 
 
-  let signer_seeds = &[b"client1", payer.key.as_ref(), &[bump_seed]];
+  let signer_seeds: &[&[&[u8]]] = &[&[
+    b"client1",
+    payer.key.as_ref(),
+    &[bump_seed],
+  ]];
 
   invoke_signed(
     &ix,
     accounts,
-    &[signer_seeds],
+    signer_seeds,
   )?;
 
   Ok(())
